@@ -1,0 +1,790 @@
+/* ===== 디자인 토큰 =====
+   - 큰 글씨, 큰 버튼(최소 터치 영역 56px), 높은 대비
+   - 정답/오답 색은 항상 문자·아이콘과 함께 사용 (색만으로 구분 금지) */
+:root {
+  --c-bg: #f6f3ec;
+  --c-surface: #ffffff;
+  --c-text: #1f2421;
+  --c-muted: #555e58;
+  --c-border: #d6d0c2;
+
+  --c-primary: #2f6b4f;       /* 도서관 녹색 */
+  --c-primary-dark: #22513b;
+  --c-primary-soft: #e2efe7;
+  --c-accent: #c8742b;        /* 미션 강조 */
+  --c-accent-soft: #f8e9da;
+
+  --c-correct: #1f7a3a;
+  --c-correct-soft: #dff3e4;
+  --c-wrong: #b3261e;
+  --c-wrong-soft: #fbe3e1;
+  --c-hint: #8a5a00;
+  --c-hint-soft: #fff1c9;
+  --c-focus: #1a5fd0;
+
+  --fs-body: clamp(1.15rem, 1rem + 0.6vw, 1.35rem);
+  --fs-title: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem);
+  --fs-card-title: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+
+  --radius: 16px;
+  --tap: 56px;
+  --gap: clamp(12px, 2vw, 20px);
+  --shadow: 0 2px 0 rgba(0, 0, 0, 0.06), 0 6px 16px rgba(0, 0, 0, 0.06);
+
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--c-text);
+  background: var(--c-bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-size: var(--fs-body);
+  word-break: keep-all;
+}
+
+h1,
+p,
+ol {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 4px solid var(--c-focus);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== 레이아웃 ===== */
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px clamp(12px, 3vw, 28px);
+  padding-top: max(10px, env(safe-area-inset-top));
+  background: var(--c-primary);
+  color: #fff;
+  min-height: 64px;
+}
+
+.app-title {
+  font-size: 1.35em;
+  font-weight: 800;
+}
+
+.app-header .home-link {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.practice-badge {
+  font-size: 0.85em;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--c-primary-dark);
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 32px) clamp(12px, 3vw, 28px);
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.page-title {
+  font-size: var(--fs-title);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.step-label {
+  font-weight: 700;
+  color: var(--c-muted);
+}
+
+/* ===== 버튼 ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 8px 22px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.btn-primary {
+  background: var(--c-primary);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.btn-primary:hover {
+  background: var(--c-primary-dark);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--c-border);
+  color: inherit;
+}
+
+.back-link {
+  align-self: flex-start;
+}
+
+.btn-start,
+.btn-next {
+  align-self: stretch;
+  font-size: 1.1em;
+}
+
+/* ===== 첫 화면 =====
+   그림은 home-mockup.webp(1672×941) 한 장에서 필요한 부분만 잘라 씁니다.
+   background-size = 원본폭/잘라낸폭, background-position = 시작점/(원본-잘라낸크기) */
+.app-main--home {
+  max-width: 1180px;
+  padding-top: 0;
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 3vw, 28px);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: center;
+  margin: 0 calc(-1 * clamp(12px, 3vw, 28px));
+  padding-left: clamp(20px, 4vw, 56px);
+  background: linear-gradient(180deg, #fffdf7 0%, #f7f9ef 100%);
+  overflow: hidden;
+}
+
+/* 아래쪽 연두색 물결 */
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(28px, 5vw, 56px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C 250 0 450 60 700 32 S 1050 10 1200 26 V60 H0Z' fill='%23dcebc4' opacity='0.7'/%3E%3Cpath d='M0 42 C 300 18 520 62 820 40 S 1100 30 1200 38 V60 H0Z' fill='%23f6f3ec'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.6vw, 18px);
+  padding: clamp(28px, 4vw, 48px) 0 clamp(40px, 6vw, 72px);
+}
+
+.hero-title {
+  white-space: nowrap;
+  font-size: clamp(1.9rem, 0.9rem + 2.9vw, 3.3rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #23302a;
+}
+
+.hero-title-brand {
+  position: relative;
+  display: inline-block;
+  color: var(--c-primary);
+  background: linear-gradient(180deg, #3f9a5c 0%, #1f6b46 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 노란 밑줄 */
+.hero-title-brand::after {
+  content: '';
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -0.08em;
+  height: 0.12em;
+  border-radius: 999px;
+  background: #f2c230;
+}
+
+.hero-sprout {
+  position: absolute;
+  top: -0.62em;
+  left: 18%;
+  font-size: 0.6em;
+  -webkit-text-fill-color: initial;
+}
+
+/* 타이핑 제목: 보이지 않는 전체 문구(ghost)와 써지는 문구(live)를 같은 칸에 겹쳐
+   글자 수가 바뀌어도 제목 높이가 그대로라 아래 내용이 밀리지 않습니다. */
+.typing-title {
+  display: grid;
+}
+
+.typing-ghost,
+.typing-live {
+  grid-area: 1 / 1;
+}
+
+.typing-ghost {
+  visibility: hidden;
+}
+
+/* 깜빡이는 세로 막대 커서 */
+.typing-cursor {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.95em;
+  margin-left: 0.06em;
+  border-radius: 2px;
+  background: #23302a;
+  vertical-align: -0.1em;
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor {
+    animation: none;
+  }
+}
+
+.hero-desc {
+  font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.35rem);
+  font-weight: 600;
+  color: #3b4540;
+}
+
+.hero-art {
+  align-self: stretch;
+  aspect-ratio: 872 / 440;
+  background: url('/images/home-mockup.webp') no-repeat;
+  background-size: 191.743% auto;
+  background-position: 100% 0%;
+  /* 왼쪽 끝을 부드럽게 흐려 배경과 이어지게 */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+}
+
+.hero-badge {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 2;
+  border: 2px solid var(--c-primary);
+}
+
+/* "무엇을 할까요?" 양옆 선 + 반짝 표시 */
+.home-question {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 20px);
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  font-weight: 900;
+  color: #23302a;
+}
+
+.home-question::before,
+.home-question::after {
+  content: '';
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: #cfe0b8;
+}
+
+.home-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.4vw, 28px);
+}
+
+.home-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(12px, 2vw, 22px);
+  min-height: clamp(150px, 18vw, 210px);
+  padding: clamp(16px, 2.4vw, 28px);
+  border-radius: 28px;
+  border: 4px solid;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s;
+}
+
+.home-card:hover,
+.home-card:focus-visible {
+  transform: translateY(-3px);
+}
+
+.home-card--basics {
+  border-color: #3e9c86;
+  background: linear-gradient(160deg, #f4fbf8 0%, #dff1ea 100%);
+}
+
+.home-card--mission {
+  border-color: #e3a23a;
+  background: linear-gradient(160deg, #fffaf0 0%, #fbe8c4 100%);
+}
+
+.home-card-icon {
+  width: clamp(96px, 13vw, 150px);
+  background: url('/images/home-mockup.webp') no-repeat;
+  mix-blend-mode: multiply;
+  /* 잘라낸 그림의 네 모서리를 흐리게 해 카드 배경과 자연스럽게 섞이게 */
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* 청구기호 라벨 + 책 */
+.home-card-icon--label {
+  aspect-ratio: 230 / 285;
+  background-size: 726.96% auto;
+  background-position: 5.895% 91.463%;
+}
+
+/* 반납 카트 */
+.home-card-icon--cart {
+  aspect-ratio: 220 / 235;
+  background-size: 760% auto;
+  background-position: 60.606% 84.278%;
+}
+
+.home-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.home-card-title {
+  white-space: nowrap;
+  font-size: clamp(1.4rem, 0.9rem + 1.3vw, 2.1rem);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.home-card--basics .home-card-title {
+  color: #1f7a63;
+}
+
+.home-card--mission .home-card-title {
+  color: #7a3f12;
+}
+
+.home-card-desc {
+  color: #3b4540;
+  font-size: 1.05em;
+}
+
+.home-card-arrow {
+  align-self: end;
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 5vw, 60px);
+  height: clamp(48px, 5vw, 60px);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.5em;
+  font-weight: 900;
+}
+
+.home-card--basics .home-card-arrow {
+  background: #1f6b56;
+}
+
+.home-card--mission .home-card-arrow {
+  background: #e08a1e;
+}
+
+/* ===== 캐릭터 말풍선 안내 =====
+   캐릭터 얼굴은 helper-1/2.webp(1254×1254)에서 얼굴 부분(약 600×600)만 둥글게 보여 줍니다. */
+.guide {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.guide-face {
+  flex: none;
+  width: clamp(72px, 9vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 3px #cfe0b8, var(--shadow);
+  background-repeat: no-repeat;
+  background-size: 209% auto;
+  background-color: #f6ead6;
+}
+
+.guide-face--1 {
+  background-image: url('/images/helper-1.webp');
+  background-position: 15% 12%;
+}
+
+.guide-face--2 {
+  background-image: url('/images/helper-2.webp');
+  background-position: 17% 11%;
+}
+
+.guide-bubble {
+  position: relative;
+  padding: 12px 20px;
+  border-radius: 20px;
+  border: 3px solid #cfe0b8;
+  background: #fff;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+/* 말풍선 꼬리 */
+.guide-bubble::before,
+.guide-bubble::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  border-style: solid;
+  transform: translateY(-50%);
+}
+
+.guide-bubble::before {
+  left: -15px;
+  border-width: 10px 15px 10px 0;
+  border-color: transparent #cfe0b8 transparent transparent;
+}
+
+.guide-bubble::after {
+  left: -10px;
+  border-width: 7px 11px 7px 0;
+  border-color: transparent #fff transparent transparent;
+}
+
+/* ===== 아이콘 타일 ===== */
+.icon-tile {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 7vw, 76px);
+  aspect-ratio: 1;
+  border-radius: 20px;
+  border: 3px solid;
+}
+
+.icon-tile-emoji {
+  font-size: clamp(2rem, 1.6rem + 1vw, 2.4rem);
+  line-height: 1;
+}
+
+.icon-tile-text {
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* 번호·단계 배지 */
+.icon-tile-badge {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  background: var(--c-primary);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.icon-tile--green  { background: #e3f2e6; border-color: #9fd0aa; color: #1f6b46; }
+.icon-tile--teal   { background: #dff3ef; border-color: #8fcfc2; color: #1f7a63; }
+.icon-tile--blue   { background: #e2edfb; border-color: #9dbbe8; color: #2a5aa8; }
+.icon-tile--purple { background: #eee6f8; border-color: #c2aee3; color: #6a3fa8; }
+.icon-tile--pink   { background: #fbe6ee; border-color: #eab0c6; color: #a8345f; }
+.icon-tile--orange { background: #fdebd8; border-color: #f0bd85; color: #a8560f; }
+.icon-tile--yellow { background: #fdf3cf; border-color: #ebd27a; color: #8a6400; }
+
+/* ===== 목록 카드 (항목·단계) ===== */
+.list-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.list-grid--single {
+  grid-template-columns: 1fr;
+}
+
+.list-grid > li {
+  padding: 10px 0 0 10px; /* 배지가 잘리지 않도록 */
+}
+
+.list-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 96px;
+  padding: 14px 16px 14px 18px;
+  border-radius: 22px;
+  border: 3px solid var(--c-border);
+  background: var(--c-surface);
+  box-shadow: var(--shadow);
+  transition: transform 0.12s, border-color 0.12s;
+}
+
+.list-card:hover,
+.list-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--c-primary);
+}
+
+.list-card--stage .icon-tile-badge {
+  background: var(--c-accent);
+}
+
+.list-card--stage:hover,
+.list-card--stage:focus-visible {
+  border-color: var(--c-accent);
+}
+
+/* 오른쪽 화살표 동그라미 */
+.list-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--c-primary-soft);
+  color: var(--c-primary-dark);
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1;
+  padding-bottom: 3px;
+}
+
+.list-card--stage .list-arrow {
+  background: var(--c-accent-soft);
+  color: #7a3f12;
+}
+
+.list-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.list-title {
+  font-weight: 800;
+  font-size: 1.1em;
+}
+
+.list-desc {
+  color: var(--c-muted);
+  font-size: 0.92em;
+}
+
+.list-count {
+  flex: none;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--c-accent-soft);
+  font-weight: 800;
+  color: #7a3f12;
+  white-space: nowrap;
+}
+
+/* ===== 준비 중 자리 ===== */
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 20px;
+  border: 3px dashed var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  text-align: center;
+}
+
+.placeholder-note {
+  color: var(--c-muted);
+}
+
+.placeholder-icon {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+/* 활동 화면 제목 줄: 아이콘 타일 + 단계 표시 + 제목 */
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ===== 정오답·힌트 공통 표시 (이후 단계에서 사용) ===== */
+.feedback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 3px solid;
+  font-weight: 800;
+}
+
+.feedback--correct {
+  color: var(--c-correct);
+  background: var(--c-correct-soft);
+}
+
+.feedback--wrong {
+  color: var(--c-wrong);
+  background: var(--c-wrong-soft);
+}
+
+.feedback--hint {
+  color: var(--c-hint);
+  background: var(--c-hint-soft);
+}
+
+/* ===== 좁은 화면(스마트폰) ===== */
+@media (max-width: 480px) {
+  .list-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .list-card {
+    gap: 12px;
+    padding: 12px 12px 12px 14px;
+  }
+
+  /* 좁은 화면에서는 단계 카드의 화살표 대신 권수만 표시 */
+  .list-card--stage .list-arrow {
+    display: none;
+  }
+
+  .guide-bubble {
+    padding: 10px 14px;
+    font-size: 0.95em;
+  }
+}
+
+/* ===== 첫 화면: 태블릿 세로·스마트폰 ===== */
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-left: 0;
+  }
+
+  .hero-text {
+    padding: 60px 20px 8px;
+  }
+
+  .hero-title {
+    white-space: normal;
+  }
+
+  .hero-art {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
+  }
+
+  .home-menu {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-card {
+    min-height: 120px;
+  }
+
+  .home-card-icon {
+    width: 76px;
+  }
+
+  .home-card-title {
+    font-size: 1.3rem;
+  }
+
+  .home-card-arrow {
+    width: 44px;
+    height: 44px;
+    font-size: 1.25em;
+  }
+}

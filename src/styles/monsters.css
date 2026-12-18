@@ -1,0 +1,473 @@
+/* ===== 몬스터 그림 ===== */
+.monster-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06), 0 6px 14px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.monster-art-img {
+  position: absolute;
+  inset: 6%;
+  background-repeat: no-repeat;
+}
+
+.monster-art-emoji {
+  font-size: 3.6rem;
+  line-height: 1;
+}
+
+/* 아직 못 만난 친구: 검은 그림자 */
+.monster-art.is-locked .monster-art-img,
+.monster-art.is-locked .monster-art-emoji {
+  filter: brightness(0);
+  opacity: 0.18;
+}
+
+.monster-art-q {
+  position: absolute;
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: #9a917f;
+}
+
+/* ===== 미션 성공 보상 ===== */
+.reward {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: min(420px, 100%);
+  padding: 18px 16px 20px;
+  border-radius: 26px;
+  border: 4px dashed #f0b400;
+  background: #fffbea;
+}
+
+.reward {
+  position: relative;
+}
+
+.reward-note {
+  font-weight: 800;
+  color: #4b3a99;
+}
+
+/* ===== 잡기 미니게임 ===== */
+.catch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(560px, 100%);
+}
+
+.catch-msg {
+  min-height: 1.6em;
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.5rem);
+  font-weight: 900;
+  color: #2f5d1e;
+  text-align: center;
+}
+
+.catch-scene {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 4px solid #6fae4b;
+  /* 하늘 → 풀밭 */
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 100%, #8fd16a 0 99%, transparent 100%),
+    linear-gradient(180deg, #d9f1ff 0%, #eefaff 48%, #b8e59a 48%, #9fd77d 100%);
+  box-shadow: 0 6px 0 #4f8f35;
+  touch-action: none;
+}
+
+.catch-bush {
+  position: absolute;
+  bottom: 70px;
+  width: 120px;
+  height: 60px;
+  border-radius: 60px 60px 10px 10px;
+  background: radial-gradient(circle at 30% 40%, #6cc04a, #3f9a2e);
+  box-shadow: 40px -10px 0 -6px #58b03c;
+}
+
+.catch-bush--l {
+  left: -30px;
+}
+
+.catch-bush--r {
+  right: 10px;
+}
+
+/* 몬스터: 좌우로 왔다 갔다 */
+.catch-wander {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: wander 3.4s ease-in-out infinite alternate;
+}
+
+.catch-wander.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes wander {
+  from {
+    left: 20%;
+  }
+  to {
+    left: 80%;
+  }
+}
+
+.catch-monster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: monster-in 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+
+.catch-monster .monster-art {
+  width: 112px;
+  animation: hop 0.9s ease-in-out infinite;
+}
+
+@keyframes monster-in {
+  from {
+    scale: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes hop {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+.catch-shadow {
+  width: 70px;
+  height: 12px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: rgba(30, 60, 20, 0.22);
+}
+
+/* 캡슐에 쏙 빨려 들어감 */
+.catch-monster.is-absorb {
+  animation: absorb 0.5s ease-in forwards;
+}
+
+@keyframes absorb {
+  30% {
+    filter: brightness(3);
+    scale: 1.1;
+  }
+  to {
+    filter: brightness(3);
+    scale: 0;
+    opacity: 0;
+  }
+}
+
+/* 책 캡슐 */
+.catch-capsule {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 58px);
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+  z-index: 2;
+}
+
+.catch-capsule:disabled {
+  cursor: default;
+}
+
+.book-capsule-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+}
+
+/* 던질 수 있을 때: 반짝 빛나며 살짝 통통 */
+.catch-capsule.is-ready .book-capsule-svg {
+  animation: capsule-ready 1s ease-in-out infinite;
+}
+
+@keyframes capsule-ready {
+  50% {
+    translate: 0 -6px;
+    filter: drop-shadow(0 0 10px #ffe066) drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+  }
+}
+
+.catch-capsule:focus-visible {
+  outline: 4px solid var(--c-focus);
+  outline-offset: 4px;
+}
+
+/* 땅에서 3번 흔들흔들 */
+.catch-capsule.is-shaking .book-capsule-svg {
+  animation: capsule-shake 0.7s ease-in-out 0.35s 3;
+}
+
+@keyframes capsule-shake {
+  20% {
+    rotate: -22deg;
+  }
+  50% {
+    rotate: 18deg;
+  }
+  75% {
+    rotate: -8deg;
+  }
+}
+
+.catch-tip {
+  color: var(--c-muted);
+  font-weight: 700;
+}
+
+.reward-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+}
+
+/* 뒤에서 도는 빛 */
+.reward-shine {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 205, 60, 0.45) 0 12deg, transparent 12deg 30deg);
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.reward-art {
+  width: 150px;
+}
+
+.reward.is-new .reward-art {
+  animation: hatch 0.7s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes hatch {
+  from {
+    scale: 0.2;
+    opacity: 0;
+  }
+}
+
+.reward-title {
+  font-size: 1.35em;
+  font-weight: 900;
+  color: #8a5a00;
+}
+
+.reward-name {
+  font-size: 2em;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.reward-kind {
+  color: var(--c-muted);
+  font-weight: 700;
+}
+
+.reward-link {
+  margin-top: 8px;
+}
+
+/* ===== 도감 입구 ===== */
+.header-monsters {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9em;
+  text-decoration: none;
+}
+
+.home-monsters {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 26px;
+  border-radius: 999px;
+  border: 3px solid #8a74d6;
+  background: #f3effd;
+  color: #4b3a99;
+  font-size: 1.2em;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 5px 0 #c9bdf0;
+}
+
+.home-monsters-count {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #8a74d6;
+  color: #fff;
+  font-size: 0.85em;
+}
+
+/* ===== 도감 화면 ===== */
+.monsters-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.monsters-count {
+  font-size: 1.4em;
+  font-weight: 900;
+  color: var(--tone-dark);
+}
+
+.monsters-count strong {
+  font-size: 1.5em;
+}
+
+.monsters-bar {
+  height: 22px;
+  border-radius: 999px;
+  border: 3px solid var(--tone);
+  background: #fff;
+  overflow: hidden;
+}
+
+.monsters-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd34d, #ff9f1c);
+  transition: width 0.4s;
+}
+
+.monster-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.monster-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 26px 10px 16px;
+  border-radius: 22px;
+  border: 4px solid var(--tone);
+  background: #fff;
+  box-shadow: 0 6px 0 var(--tone-dark);
+  text-align: center;
+}
+
+.monster-card.is-locked {
+  border-color: #d9d1bf;
+  background: #faf8f3;
+  box-shadow: 0 6px 0 #d9d1bf;
+}
+
+.monster-no {
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  font-size: 0.8em;
+  font-weight: 900;
+  color: var(--c-muted);
+}
+
+.monster-card .monster-art {
+  width: min(120px, 100%);
+}
+
+.monster-name {
+  font-size: 1.3em;
+}
+
+.monster-kind {
+  font-size: 0.85em;
+  font-weight: 700;
+  color: var(--c-muted);
+}
+
+.monsters-teacher {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catch-wander,
+  .catch-monster .monster-art,
+  .catch-capsule.is-ready .book-capsule-svg,
+  .reward-shine,
+  .reward.is-new .reward-art {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .monster-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .monster-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .monster-art-emoji {
+    font-size: 3rem;
+  }
+
+  /* 상단 막대: 좁으면 발자국만 */
+  .header-monsters {
+    padding: 4px 10px;
+  }
+
+  .header-monsters-text {
+    display: none;
+  }
+}
